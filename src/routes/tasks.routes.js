@@ -42,4 +42,10 @@ router.delete('/:id', asyncHandler(async (req, res) => {
   res.status(204).end();
 }));
 
+// GET /tasks/export — download user's tasks as CSV
+router.get('/export', asyncHandler(async (req, res) => {
+  const file = await tasksService.exportCsv(req.user.userId);
+  res.download(file);
+}));
+
 module.exports = router;
