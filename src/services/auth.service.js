@@ -15,7 +15,6 @@ const bcrypt = require('bcrypt');
 const prisma = require('../prisma');
 const { signToken } = require('../utils/jwt');
 const AppError = require('../errors/app-error');
-const bus = require('../events/bus');
 
 // WHY 12 ROUNDS: bcrypt's cost factor. 12 is the current sweet spot —
 // ~250ms to hash on modern hardware. High enough to slow brute force,
@@ -51,8 +50,6 @@ async function register({ email, password, name }) {
       createdAt: true,
     },
   });
-
-  bus.emit('user.registered', { id: user.id, email: user.email });
 
   const token = signToken({ userId: user.id });
 

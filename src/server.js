@@ -11,43 +11,11 @@
 // Without this, users get connection reset errors during deployments.
 
 const http = require('node:http');
-const { WebSocketServer } = require('ws');
 const app = require('./app');
 const config = require('./config');
 const prisma = require('./prisma');
-const bus = require('./events/bus');   // from day 04
-const { verifyToken } = require('./utils/jwt');
-
 
 const server = http.createServer(app);
-const wss = new WebSocketServer({ noServer: true });
-
-bus.on('user.registered', (u) => {
-  console.log(`[event] user.registered: ${u.email} (${u.id})`);
-});
-
-server.on('upgrade', (req, socket, head) => {
-  const url = new URL(req.url, `http://${req.headers.host}`);
-  const token = url.searchParams.get('token');
-  try {
-    const { userId } = verifyToken(token);
-    wss.handleUpgrade(req, socket, head, (ws) => {
-      ws.userId = userId;
-      wss.emit('connection', ws, req);
-    });
-  } catch {
-    socket.write('HTTP/1.1 401 Unauthorized\r\n\r\n');
-    socket.destroy();
-  }
-});
-
-bus.on('task.created', (task) => {
-  for (const client of wss.clients) {
-    if (client.userId === task.userId && client.readyState === 1) {
-      client.send(JSON.stringify({ type: 'task.created', task }));
-    }
-  }
-});
 
 server.listen(config.PORT, () => {
   console.log(`

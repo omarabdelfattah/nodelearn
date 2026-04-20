@@ -63,20 +63,4 @@ async function remove(id, userId) {
   return prisma.task.delete({ where: { id } });
 }
 
-async function exportCsv(userId) {
-  const tasks = await prisma.task.findMany({
-    where: { userId },
-    orderBy: { createdAt: 'desc' },
-  });
-  const header = 'id,title,completed,createdAt\n';
-  const rows = tasks.map(t =>
-    `${t.id},"${t.title.replace(/"/g, '""')}",${t.completed},${t.createdAt.toISOString()}`
-  ).join('\n');
-  const outDir = path.join(__dirname, '..', '..', 'exports');
-  await fs.mkdir(outDir, { recursive: true });
-  const outPath = path.join(outDir, `tasks-${userId}.csv`);
-  await fs.writeFile(outPath, header + rows, 'utf8');
-  return outPath;
-}
-
-module.exports = { list, getById, create, update, remove, exportCsv };
+module.exports = { list, getById, create, update, remove };

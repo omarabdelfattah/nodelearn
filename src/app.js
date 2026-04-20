@@ -18,8 +18,6 @@ const AppError = require('./errors/app-error');
 const authRoutes = require('./routes/auth.routes');
 const usersRoutes = require('./routes/users.routes');
 const tasksRoutes = require('./routes/tasks.routes');
-const streamRoutes = require('./routes/stream.routes');
-const githubRoutes = require('./routes/github.routes');
 
 const app = express();
 
@@ -41,8 +39,6 @@ app.use(logger);
 app.use('/auth', authRoutes);
 app.use('/users', usersRoutes);
 app.use('/tasks', tasksRoutes);
-app.use('/stream', streamRoutes);
-app.use('/github', githubRoutes);
 
 // Health check — useful for load balancers and uptime monitoring
 app.get('/health', (req, res) => {
