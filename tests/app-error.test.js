@@ -17,3 +17,8 @@ test('AppError.conflict has status 409', () => {
 test('all AppErrors are operational', () => {
   assert.equal(AppError.notFound('x').isOperational, true);
 });
+
+test('AppError keeps provided message', () => {
+  const err = AppError.badRequest('invalid payload');
+  assert.equal(err.message, 'invalid payload');
+});
