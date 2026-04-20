@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm init:*)",
+      "Bash(npm install:*)",
+      "Bash(node -e \"const z = require\\(''zod''\\); console.log\\(''Zod version:'', z.z ? ''v4+'' : ''v3''\\); const s = z.z ? z.z.string\\(\\) : z.string\\(\\); console.log\\(''import style:'', z.z ? ''z.z'' : ''z''\\); console.log\\(typeof z.string\\)\")"
+    ]
+  }
+}
